@@ -1,0 +1,34 @@
+/* Second Tide — page shell. The game itself is one 1280x720 canvas, letterboxed
+   to the window so the twin pictures never distort. No webfonts, no network. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 700px at 50% 30%, #17384a 0%, #0b1e2b 55%, #06121c 100%);
+}
+#wrap {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+#game {
+  display: block;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  outline: none;
+  cursor: crosshair;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(214, 178, 106, .25);
+  background: #0e2a3a;
+  border-radius: 6px;
+}
+#game:focus-visible { box-shadow: 0 24px 80px rgba(0,0,0,.55), 0 0 0 2px #d6b26a; }
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
